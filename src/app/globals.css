@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
+/* onedark "deep" palette */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #1f2329;
+  --foreground: #a7aab0;
+  --muted: #5b6168;
+  --border: #2d3139;
+  --panel: #1b1e24;
+  --cursor-line: #262a32;
+  --line-nr: #4b5263;
+  --line-nr-cur: #e5c07b;
+
+  /* syntax (onedark) */
+  --syn-red: #e55561;
+  --syn-orange: #cc9057;
+  --syn-yellow: #e5c07b;
+  --syn-green: #8ebd6b;
+  --syn-cyan: #48b0bd;
+  --syn-blue: #4fa6ed;
+  --syn-purple: #bf68d9;
+  --syn-comment: #535965;
+
+  /* nord-lualine mode colors */
+  --mode-normal: #81a1c1;
+  --mode-insert: #a3be8c;
+  --mode-visual: #b48ead;
+  --mode-replace: #bf616a;
+  --mode-command: #ebcb8b;
+  --status-bg: #181b20;
+  --status-fg: #a7aab0;
+  --status-mid: #2e3440;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-panel: var(--panel);
+  --color-cursor-line: var(--cursor-line);
+  --color-syn-red: var(--syn-red);
+  --color-syn-orange: var(--syn-orange);
+  --color-syn-yellow: var(--syn-yellow);
+  --color-syn-green: var(--syn-green);
+  --color-syn-cyan: var(--syn-cyan);
+  --color-syn-blue: var(--syn-blue);
+  --color-syn-purple: var(--syn-purple);
+  --color-syn-comment: var(--syn-comment);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html, body { height: 100%; }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@keyframes caret-blink {
+  0%, 49%   { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.caret {
+  display: inline-block;
+  width: 0.6ch;
+  height: 1em;
+  background: var(--foreground);
+  vertical-align: -2px;
+  margin-left: 1px;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
