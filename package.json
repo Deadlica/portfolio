@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy": "docker build -t deadlica/portfolio:latest -t deadlica/portfolio:$(date +%Y-%m-%d) . && docker push -a deadlica/portfolio"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",
