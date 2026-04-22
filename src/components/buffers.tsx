@@ -64,7 +64,7 @@ export function renderContact(): ReactNode[] {
     "",
     <span key="email" className="inline-flex items-center gap-2">
       <MailIcon size={14} style={{ color: "var(--syn-cyan)" }} />
-      email: <Link href="mailto:samuelgreenberg@gmail.com">samuelgreenberg@gmail.com</Link>
+      email: <Link href="mailto:samuelgreenberg00@gmail.com">samuelgreenberg00@gmail.com</Link>
     </span>,
     <span key="github" className="inline-flex items-center gap-2">
       <GithubIcon size={14} style={{ color: "var(--foreground)" }} />
